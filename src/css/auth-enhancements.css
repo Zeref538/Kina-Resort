@@ -1,0 +1,464 @@
+/* ========================================
+   AUTH/LOGIN ENHANCEMENTS
+   Modern, Clean, Blue-Themed Login Experience
+   ======================================== */
+
+/* Enhanced Modal Overlay */
+.auth-modal {
+  background: rgba(14, 165, 233, 0.85) !important;
+  backdrop-filter: blur(12px) saturate(180%) !important;
+  animation: fadeIn 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+}
+
+/* Enhanced Modal Content */
+.auth-modal-content {
+  background: linear-gradient(to bottom, #ffffff 0%, #f8f9fa 100%) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 32px 96px rgba(14, 165, 233, 0.35), 
+              0 16px 48px rgba(0, 0, 0, 0.2),
+              inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  animation: slideUp 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+  max-width: 480px !important;
+  overflow: hidden !important;
+}
+
+/* Enhanced Close Button */
+.auth-modal-content > button[onclick*="kinaCloseModal"] {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.95) 0%, rgba(2, 132, 199, 0.95) 100%) !important;
+  border: 2px solid rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.4), 
+              inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+  backdrop-filter: blur(10px) saturate(180%) !important;
+  width: 44px !important;
+  height: 44px !important;
+  top: 20px !important;
+  right: 20px !important;
+  color: #ffffff !important;
+  font-size: 28px !important;
+  font-weight: 300 !important;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+  z-index: 10 !important;
+}
+
+.auth-modal-content > button[onclick*="kinaCloseModal"]:hover {
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.95) 0%, rgba(14, 165, 233, 0.95) 100%) !important;
+  transform: scale(1.1) rotate(90deg) !important;
+  box-shadow: 0 8px 24px rgba(14, 165, 233, 0.5) !important;
+  opacity: 1 !important;
+}
+
+/* Enhanced Header */
+.auth-header {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.98) 0%, rgba(2, 132, 199, 0.98) 100%) !important;
+  padding: 48px 32px 32px !important;
+  border-radius: 24px 24px 0 0 !important;
+  position: relative !important;
+  overflow: hidden !important;
+  box-shadow: 0 4px 16px rgba(14, 165, 233, 0.2) !important;
+}
+
+.auth-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, 
+    rgba(255, 255, 255, 0.8) 0%, 
+    rgba(255, 255, 255, 0.4) 50%, 
+    rgba(255, 255, 255, 0.8) 100%);
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.auth-header h2 {
+  font-family: 'Outfit', sans-serif !important;
+  font-size: 32px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  color: #ffffff !important;
+  margin: 0 0 12px !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+.auth-header p {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  color: rgba(255, 255, 255, 0.95) !important;
+  margin: 0 !important;
+  letter-spacing: 0.01em !important;
+}
+
+/* Enhanced Form Container */
+.auth-login-form,
+.auth-register-form,
+.auth-forgot-form {
+  padding: 40px 32px 32px !important;
+  background: #ffffff !important;
+}
+
+/* Enhanced Form Labels */
+.auth-login-form label,
+.auth-register-form label,
+.auth-forgot-form label {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #1a1a1a !important;
+  margin-bottom: 10px !important;
+  letter-spacing: 0.01em !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.auth-login-form label::before,
+.auth-register-form label::before,
+.auth-forgot-form label::before {
+  content: '';
+  width: 4px;
+  height: 16px;
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+  border-radius: 2px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.auth-login-form > form > div:focus-within label::before,
+.auth-register-form > form > div:focus-within label::before,
+.auth-forgot-form > form > div:focus-within label::before {
+  opacity: 1;
+}
+
+/* Enhanced Input Fields */
+.auth-login-form input[type="email"],
+.auth-login-form input[type="password"],
+.auth-login-form input[type="text"],
+.auth-register-form input[type="email"],
+.auth-register-form input[type="password"],
+.auth-register-form input[type="text"],
+.auth-forgot-form input[type="email"] {
+  font-family: 'Inter', sans-serif !important;
+  padding: 16px 18px !important;
+  border: 2px solid #e2e8f0 !important;
+  border-radius: 14px !important;
+  font-size: 15px !important;
+  background: #ffffff !important;
+  color: #1a1a1a !important;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02) !important;
+}
+
+.auth-login-form input[type="email"]:hover,
+.auth-login-form input[type="password"]:hover,
+.auth-login-form input[type="text"]:hover,
+.auth-register-form input[type="email"]:hover,
+.auth-register-form input[type="password"]:hover,
+.auth-register-form input[type="text"]:hover,
+.auth-forgot-form input[type="email"]:hover {
+  border-color: rgba(14, 165, 233, 0.4) !important;
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.08) !important;
+}
+
+.auth-login-form input[type="email"]:focus,
+.auth-login-form input[type="password"]:focus,
+.auth-login-form input[type="text"]:focus,
+.auth-register-form input[type="email"]:focus,
+.auth-register-form input[type="password"]:focus,
+.auth-register-form input[type="text"]:focus,
+.auth-forgot-form input[type="email"]:focus {
+  outline: none !important;
+  border-color: #0ea5e9 !important;
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.15), 
+              0 4px 16px rgba(14, 165, 233, 0.2) !important;
+  transform: translateY(-1px) !important;
+  background: #ffffff !important;
+}
+
+/* Password Toggle Button */
+.auth-login-form button[onclick*="kinaTogglePassword"],
+.auth-register-form button[onclick*="kinaTogglePassword"] {
+  color: #64748b !important;
+  transition: all 0.3s ease !important;
+  padding: 4px !important;
+  border-radius: 6px !important;
+}
+
+.auth-login-form button[onclick*="kinaTogglePassword"]:hover,
+.auth-register-form button[onclick*="kinaTogglePassword"]:hover {
+  color: #0ea5e9 !important;
+  background: rgba(14, 165, 233, 0.1) !important;
+  transform: scale(1.1) !important;
+}
+
+/* Enhanced Submit Button */
+.auth-login-form button[type="submit"],
+.auth-register-form button[type="submit"],
+.auth-forgot-form button[type="submit"] {
+  font-family: 'Inter', sans-serif !important;
+  padding: 18px 32px !important;
+  border-radius: 14px !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 8px 24px rgba(14, 165, 233, 0.4), 
+              inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+  width: 100% !important;
+  position: relative !important;
+  overflow: hidden !important;
+  cursor: pointer !important;
+}
+
+.auth-login-form button[type="submit"]::before,
+.auth-register-form button[type="submit"]::before,
+.auth-forgot-form button[type="submit"]::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.auth-login-form button[type="submit"]:hover::before,
+.auth-register-form button[type="submit"]:hover::before,
+.auth-forgot-form button[type="submit"]:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.auth-login-form button[type="submit"]:hover,
+.auth-register-form button[type="submit"]:hover,
+.auth-forgot-form button[type="submit"]:hover {
+  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%) !important;
+  transform: translateY(-3px) scale(1.02) !important;
+  box-shadow: 0 12px 32px rgba(14, 165, 233, 0.5) !important;
+}
+
+.auth-login-form button[type="submit"]:active,
+.auth-register-form button[type="submit"]:active,
+.auth-forgot-form button[type="submit"]:active {
+  transform: translateY(-1px) scale(0.98) !important;
+}
+
+/* Enhanced Links */
+.auth-login-form a,
+.auth-register-form a,
+.auth-forgot-form a {
+  color: #0ea5e9 !important;
+  text-decoration: none !important;
+  font-weight: 600 !important;
+  font-family: 'Inter', sans-serif !important;
+  transition: all 0.3s ease !important;
+  position: relative !important;
+}
+
+.auth-login-form a::after,
+.auth-register-form a::after,
+.auth-forgot-form a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #0ea5e9 0%, rgba(14, 165, 233, 0.3) 100%);
+  transition: width 0.3s ease;
+}
+
+.auth-login-form a:hover::after,
+.auth-register-form a:hover::after,
+.auth-forgot-form a:hover::after {
+  width: 100%;
+}
+
+.auth-login-form a:hover,
+.auth-register-form a:hover,
+.auth-forgot-form a:hover {
+  color: #0284c7 !important;
+  transform: translateX(2px);
+}
+
+/* Enhanced Divider */
+.auth-login-form > form > div[style*="display: flex"],
+.auth-register-form > form > div[style*="display: flex"] {
+  margin: 24px 0 !important;
+}
+
+.auth-login-form > form > div[style*="display: flex"] > div[style*="height: 1px"],
+.auth-register-form > form > div[style*="display: flex"] > div[style*="height: 1px"] {
+  background: linear-gradient(90deg, transparent 0%, #e2e8f0 50%, transparent 100%) !important;
+  height: 1px !important;
+}
+
+.auth-login-form > form > div[style*="display: flex"] > span,
+.auth-register-form > form > div[style*="display: flex"] > span {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #64748b !important;
+  padding: 0 20px !important;
+}
+
+/* Enhanced Google Sign In Button */
+.auth-login-form button[onclick*="kinaGoogleSignIn"],
+.auth-register-form button[onclick*="kinaGoogleSignIn"] {
+  font-family: 'Inter', sans-serif !important;
+  padding: 16px 24px !important;
+  border-radius: 14px !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  background: #ffffff !important;
+  color: #1a1a1a !important;
+  border: 2px solid #e2e8f0 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+}
+
+.auth-login-form button[onclick*="kinaGoogleSignIn"]:hover,
+.auth-register-form button[onclick*="kinaGoogleSignIn"]:hover {
+  border-color: rgba(14, 165, 233, 0.4) !important;
+  background: linear-gradient(to bottom, #ffffff 0%, #f8f9fa 100%) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.15) !important;
+}
+
+/* Enhanced Agreement Section */
+.auth-register-form div[style*="background: #f8f9fa"] {
+  background: linear-gradient(to bottom, #f8f9fa 0%, #ffffff 100%) !important;
+  border: 2px solid rgba(14, 165, 233, 0.1) !important;
+  border-radius: 16px !important;
+  padding: 24px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+}
+
+.auth-register-form div[style*="background: #f8f9fa"] h4 {
+  font-family: 'Outfit', sans-serif !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: #1a1a1a !important;
+  margin: 0 0 20px !important;
+}
+
+.auth-register-form input[type="checkbox"] {
+  width: 20px !important;
+  height: 20px !important;
+  accent-color: #0ea5e9 !important;
+  cursor: pointer !important;
+  border-radius: 4px !important;
+}
+
+.auth-register-form label[for*="Agreed"],
+.auth-register-form label[for*="selectAll"] {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: #475569 !important;
+  line-height: 1.6 !important;
+  cursor: pointer !important;
+}
+
+.auth-register-form label[for*="Agreed"] a,
+.auth-register-form label[for*="selectAll"] a {
+  color: #0ea5e9 !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  transition: color 0.2s ease !important;
+}
+
+.auth-register-form label[for*="Agreed"] a:hover,
+.auth-register-form label[for*="selectAll"] a:hover {
+  color: #0284c7 !important;
+}
+
+/* Enhanced Animations */
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+  }
+  to { 
+    opacity: 1; 
+  }
+}
+
+@keyframes slideUp {
+  from { 
+    transform: translateY(30px) scale(0.95); 
+    opacity: 0; 
+  }
+  to { 
+    transform: translateY(0) scale(1); 
+    opacity: 1; 
+  }
+}
+
+/* Responsive Enhancements */
+@media (max-width: 768px) {
+  .auth-modal-content {
+    max-width: 100% !important;
+    margin: 10px !important;
+    border-radius: 20px !important;
+  }
+
+  .auth-header {
+    padding: 36px 24px 24px !important;
+  }
+
+  .auth-header h2 {
+    font-size: 26px !important;
+  }
+
+  .auth-login-form,
+  .auth-register-form,
+  .auth-forgot-form {
+    padding: 32px 24px 24px !important;
+  }
+
+  .auth-modal-content > button[onclick*="kinaCloseModal"] {
+    width: 40px !important;
+    height: 40px !important;
+    top: 16px !important;
+    right: 16px !important;
+    font-size: 24px !important;
+  }
+}
+
+/* Field Error Styling */
+.field-error {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 13px !important;
+  color: #ef4444 !important;
+  margin-top: 6px !important;
+  padding-left: 4px;
+  font-weight: 500;
+}
+
+/* Small Text Styling */
+.auth-login-form small,
+.auth-register-form small,
+.auth-forgot-form small {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 13px !important;
+  color: #64748b !important;
+  line-height: 1.5 !important;
+}
+

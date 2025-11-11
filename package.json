@@ -1,0 +1,31 @@
+{
+  "name": "kina-resort-clean",
+  "version": "1.0.0",
+  "description": "Clean, well-organized Kina Resort web application",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vite",
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "serve": "npx http-server . -p 8000 -c-1",
+    "seed": "node scripts/seed-firestore.js",
+    "generate-bookings": "node scripts/generate-test-bookings.js",
+    "generate-bookings:clear": "node scripts/generate-test-bookings.js --clear"
+  },
+  "keywords": [
+    "resort",
+    "booking",
+    "tourism"
+  ],
+  "author": "Kina Resort",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "vite": "^7.2.2"
+  },
+  "dependencies": {
+    "firebase": "^12.5.0",
+    "firebase-admin": "^13.6.0"
+  }
+}

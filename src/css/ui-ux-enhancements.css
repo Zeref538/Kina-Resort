@@ -1,0 +1,838 @@
+/**
+ * UI/UX Enhancement System
+ * Modern polish, smooth interactivity, and responsive optimization
+ * Preserves existing design scale and proportions
+ */
+
+/* ============================================================================
+   ENHANCED DESIGN TOKENS
+   ============================================================================ */
+
+:root {
+  /* Border Radius System */
+  --radius-small: 6px;
+  --radius-medium: 10px;
+  --radius-large: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  
+  /* Layered Elevation Shadows (Material Design inspired) */
+  --elevation-1: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --elevation-2: 0 4px 6px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+  --elevation-3: 0 10px 15px rgba(0, 0, 0, 0.12), 0 4px 6px rgba(0, 0, 0, 0.08);
+  --elevation-4: 0 20px 25px rgba(0, 0, 0, 0.15), 0 10px 10px rgba(0, 0, 0, 0.1);
+  --elevation-8: 0 25px 50px rgba(0, 0, 0, 0.2), 0 12px 24px rgba(0, 0, 0, 0.15);
+  
+  /* Enhanced Animation Timing */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: 300ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  
+  /* Fluid Spacing System */
+  --spacing-xs: clamp(4px, 0.5vw, 8px);
+  --spacing-sm: clamp(8px, 1vw, 12px);
+  --spacing-md: clamp(12px, 1.5vw, 16px);
+  --spacing-lg: clamp(16px, 2vw, 24px);
+  --spacing-xl: clamp(24px, 3vw, 32px);
+  --spacing-2xl: clamp(32px, 4vw, 48px);
+  --spacing-3xl: clamp(48px, 5vw, 64px);
+  
+  /* Hover Glow Effects */
+  --glow-accent: 0 0 20px rgba(14, 165, 233, 0.3);
+  --glow-accent-hover: 0 0 30px rgba(14, 165, 233, 0.5);
+  --glow-success: 0 0 20px rgba(16, 185, 129, 0.3);
+  --glow-warning: 0 0 20px rgba(245, 158, 11, 0.3);
+  --glow-error: 0 0 20px rgba(239, 68, 68, 0.3);
+}
+
+/* ============================================================================
+   SMOOTH SCROLL BEHAVIOR
+   ============================================================================ */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================================
+   MICRO-INTERACTIONS: BUTTONS
+   ============================================================================ */
+
+/* Base Button Enhancements */
+.btn {
+  position: relative;
+  overflow: hidden;
+  transform: translateZ(0); /* GPU acceleration */
+  will-change: transform, box-shadow;
+  transition: all var(--transition-base);
+  border-radius: var(--radius-medium);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.4s ease, height 0.4s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.btn:active::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Primary Button Hover Glow */
+.btn-primary {
+  box-shadow: var(--elevation-2);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: var(--elevation-3), var(--glow-accent);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: var(--elevation-1);
+  transition: all var(--transition-fast);
+}
+
+/* Secondary Button */
+.btn-secondary {
+  box-shadow: var(--elevation-1);
+}
+
+.btn-secondary:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--elevation-2);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.btn-secondary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Button Loading State */
+.btn.loading {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.btn.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================================================
+   CARD ENHANCEMENTS
+   ============================================================================ */
+
+.card,
+.admin-stat-card,
+.overview-card {
+  border-radius: var(--radius-large);
+  box-shadow: var(--elevation-2);
+  transition: all var(--transition-smooth);
+  transform: translateZ(0);
+  will-change: transform, box-shadow;
+  overflow: hidden;
+}
+
+.card:hover,
+.admin-stat-card:hover,
+.overview-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: var(--elevation-4);
+}
+
+/* Card Image Hover Effect */
+.card img {
+  transition: transform var(--transition-smooth);
+}
+
+.card:hover img {
+  transform: scale(1.05);
+}
+
+/* ============================================================================
+   MODAL ENHANCEMENTS: FADE-SLIDE EFFECTS
+   ============================================================================ */
+
+.admin-modal-overlay {
+  animation: fadeInOverlay var(--transition-smooth) ease-out;
+  backdrop-filter: blur(8px) saturate(150%);
+}
+
+@keyframes fadeInOverlay {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(8px) saturate(150%);
+  }
+}
+
+.admin-modal {
+  animation: slideUpModal var(--transition-smooth) cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: center center;
+}
+
+@keyframes slideUpModal {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Modal Close Button Micro-interaction */
+.admin-modal-close {
+  transition: all var(--transition-fast);
+}
+
+.admin-modal-close:hover {
+  transform: rotate(90deg) scale(1.1);
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.admin-modal-close:active {
+  transform: rotate(90deg) scale(0.95);
+}
+
+/* ============================================================================
+   FORM INPUT ENHANCEMENTS
+   ============================================================================ */
+
+.form-input,
+.form-select {
+  transition: all var(--transition-base);
+  border-radius: var(--radius-medium);
+  transform: translateZ(0);
+}
+
+.form-input:focus,
+.form-select:focus {
+  transform: translateY(-1px);
+  box-shadow: var(--elevation-2), 0 0 0 3px rgba(14, 165, 233, 0.1);
+  border-color: var(--color-accent);
+}
+
+.form-input:invalid:not(:placeholder-shown) {
+  border-color: var(--color-coral);
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.1);
+}
+
+.form-input:valid:not(:placeholder-shown) {
+  border-color: var(--color-tropical-green);
+}
+
+/* Floating Label Animation */
+.form-group label {
+  transition: all var(--transition-base);
+}
+
+.form-group .form-input:focus + label,
+.form-group .form-input:not(:placeholder-shown) + label {
+  color: var(--color-accent);
+  transform: translateY(0) scale(0.9);
+}
+
+/* ============================================================================
+   IMAGE LAZY LOADING & OPTIMIZATION
+   ============================================================================ */
+
+img[data-src],
+img[loading="lazy"] {
+  opacity: 0;
+  transition: opacity var(--transition-smooth);
+  will-change: opacity;
+}
+
+img[data-src].loaded,
+img[loading="lazy"].loaded {
+  opacity: 1;
+}
+
+/* Image Container with Aspect Ratio */
+.image-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-large);
+}
+
+.image-container::before {
+  content: '';
+  display: block;
+  padding-top: 56.25%; /* 16:9 aspect ratio */
+}
+
+.image-container img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-smooth);
+}
+
+.image-container:hover img {
+  transform: scale(1.08);
+}
+
+/* ============================================================================
+   TOAST NOTIFICATION ENHANCEMENTS
+   ============================================================================ */
+
+.toast {
+  animation: slideInToast var(--transition-smooth) cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  box-shadow: var(--elevation-4);
+  border-radius: var(--radius-large);
+  backdrop-filter: blur(12px);
+  transform: translateZ(0);
+}
+
+@keyframes slideInToast {
+  from {
+    opacity: 0;
+    transform: translateX(100%) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.toast.success {
+  box-shadow: var(--elevation-3), var(--glow-success);
+}
+
+.toast.error {
+  box-shadow: var(--elevation-3), var(--glow-error);
+}
+
+.toast.warning {
+  box-shadow: var(--elevation-3), var(--glow-warning);
+}
+
+/* Auto-fade out */
+.toast.fade-out {
+  animation: fadeOutToast var(--transition-base) ease-in forwards;
+}
+
+@keyframes fadeOutToast {
+  to {
+    opacity: 0;
+    transform: translateX(100%) scale(0.9);
+  }
+}
+
+/* ============================================================================
+   NAVIGATION ENHANCEMENTS
+   ============================================================================ */
+
+.nav-link,
+.nav-item {
+  position: relative;
+  transition: all var(--transition-base);
+  transform: translateZ(0);
+}
+
+.nav-link::after,
+.nav-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--color-accent);
+  transform: translateX(-50%);
+  transition: width var(--transition-base);
+  border-radius: 2px;
+}
+
+.nav-link:hover::after,
+.nav-item:hover::after,
+.nav-link.active::after,
+.nav-item.active::after {
+  width: 80%;
+}
+
+.nav-link:hover,
+.nav-item:hover {
+  transform: translateY(-2px);
+  color: var(--color-accent);
+}
+
+/* ============================================================================
+   TABLE ENHANCEMENTS
+   ============================================================================ */
+
+.admin-table tbody tr {
+  transition: all var(--transition-fast);
+  transform: translateZ(0);
+}
+
+.admin-table tbody tr:hover {
+  transform: translateX(4px) scale(1.01);
+  box-shadow: var(--elevation-2);
+  background: rgba(14, 165, 233, 0.03);
+}
+
+.admin-table tbody tr:active {
+  transform: translateX(2px) scale(1);
+}
+
+/* ============================================================================
+   LOADING STATES & SKELETON LOADERS
+   ============================================================================ */
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.05) 0%,
+    rgba(0, 0, 0, 0.1) 50%,
+    rgba(0, 0, 0, 0.05) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: var(--radius-medium);
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Progress Indicator */
+.progress-indicator {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(14, 165, 233, 0.2);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* ============================================================================
+   RESPONSIVE FLUID TYPOGRAPHY
+   ============================================================================ */
+
+h1 {
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: clamp(24px, 4vw, 36px);
+  line-height: 1.3;
+}
+
+h3 {
+  font-size: clamp(20px, 3vw, 28px);
+  line-height: 1.4;
+}
+
+h4 {
+  font-size: clamp(18px, 2.5vw, 24px);
+  line-height: 1.4;
+}
+
+/* Fluid Body Text */
+body,
+p {
+  font-size: clamp(15px, 1.8vw, 17px);
+  line-height: 1.7;
+}
+
+/* ============================================================================
+   RESPONSIVE BREAKPOINTS & FLUID SPACING
+   ============================================================================ */
+
+/* Mobile First Approach */
+.container {
+  width: 100%;
+  max-width: min(var(--maxw), 100%);
+  margin: 0 auto;
+  padding: clamp(16px, 2vw, 24px);
+}
+
+/* Tablet (768px - 1024px) */
+@media (min-width: 768px) {
+  .container {
+    padding: clamp(24px, 3vw, 32px);
+  }
+  
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-lg);
+  }
+}
+
+/* Desktop (1024px - 1920px) */
+@media (min-width: 1024px) {
+  .container {
+    padding: clamp(32px, 4vw, 48px);
+  }
+  
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-xl);
+  }
+}
+
+/* Large Desktop (1920px+) */
+@media (min-width: 1920px) {
+  .container {
+    padding: clamp(48px, 5vw, 64px);
+  }
+  
+  .card-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-2xl);
+  }
+}
+
+/* 4K Displays (3840px+) */
+@media (min-width: 3840px) {
+  .container {
+    max-width: 1920px; /* Cap at 1920px for readability */
+    margin: 0 auto;
+  }
+}
+
+/* ============================================================================
+   RESPONSIVE TABLE TO CARD CONVERSION
+   ============================================================================ */
+
+@media (max-width: 768px) {
+  .admin-table-container {
+    display: none;
+  }
+  
+  .admin-table-cards {
+    display: block;
+  }
+  
+  .admin-table-card {
+    border-radius: var(--radius-large);
+    box-shadow: var(--elevation-2);
+    margin-bottom: var(--spacing-lg);
+    padding: var(--spacing-lg);
+    transition: all var(--transition-base);
+  }
+  
+  .admin-table-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--elevation-3);
+  }
+}
+
+@media (min-width: 769px) {
+  .admin-table-cards {
+    display: none;
+  }
+  
+  .admin-table-container {
+    display: block;
+  }
+}
+
+/* ============================================================================
+   NAVIGATION RESPONSIVE BEHAVIOR
+   ============================================================================ */
+
+@media (max-width: 1024px) {
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 100vh;
+    background: var(--color-surface);
+    box-shadow: var(--elevation-4);
+    transition: right var(--transition-smooth);
+    z-index: 100;
+    padding: var(--spacing-xl);
+    overflow-y: auto;
+  }
+  
+  .nav-menu.active {
+    right: 0;
+  }
+  
+  .nav-toggle {
+    display: block;
+  }
+}
+
+/* ============================================================================
+   ACCESSIBILITY ENHANCEMENTS
+   ============================================================================ */
+
+/* Focus Visible States */
+*:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-small);
+}
+
+/* Skip Link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  width: auto;
+  height: auto;
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: var(--color-accent);
+  color: white;
+  border-radius: var(--radius-medium);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+  :root {
+    --border: #000000;
+    --shadow-1: 0 2px 4px rgba(0, 0, 0, 0.3);
+    --shadow-2: 0 4px 8px rgba(0, 0, 0, 0.4);
+  }
+  
+  .btn {
+    border: 2px solid currentColor;
+  }
+}
+
+/* ============================================================================
+   PERFORMANCE OPTIMIZATIONS
+   ============================================================================ */
+
+/* GPU Acceleration for Animations */
+.animate-transform {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.animate-opacity {
+  will-change: opacity;
+}
+
+/* Reduce Motion for Performance */
+@media (prefers-reduced-motion: reduce) {
+  .animate-transform,
+  .animate-opacity {
+    will-change: auto;
+  }
+}
+
+/* ============================================================================
+   UTILITY CLASSES
+   ============================================================================ */
+
+/* Smooth Fade In */
+.fade-in {
+  animation: fadeIn var(--transition-smooth) ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Slide In from Bottom */
+.slide-up {
+  animation: slideUp var(--transition-smooth) ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Pulse Animation for Notifications */
+.pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* ============================================================================
+   IMAGE UPLOAD ENHANCEMENTS
+   ============================================================================ */
+
+.image-upload-button {
+  transition: all var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.image-upload-button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(14, 165, 233, 0.1);
+  transform: translate(-50%, -50%);
+  transition: width 0.4s ease, height 0.4s ease;
+  pointer-events: none;
+}
+
+.image-upload-button:active::after {
+  width: 200px;
+  height: 200px;
+}
+
+.image-upload-button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--elevation-3), var(--glow-accent);
+}
+
+/* ============================================================================
+   FORM VALIDATION FEEDBACK
+   ============================================================================ */
+
+.form-group {
+  position: relative;
+}
+
+.form-group .error-message {
+  position: absolute;
+  bottom: -20px;
+  left: 0;
+  font-size: 12px;
+  color: var(--color-coral);
+  animation: shake 0.3s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.form-group .success-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-tropical-green);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.form-group .form-input:valid:not(:placeholder-shown) ~ .success-icon {
+  opacity: 1;
+}
+
+/* ============================================================================
+   RESPONSIVE IMAGE HANDLING
+   ============================================================================ */
+
+img {
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+
+/* Prevent image distortion */
+img[width][height] {
+  aspect-ratio: attr(width) / attr(height);
+}
+
+/* ============================================================================
+   SMOOTH COLOR TRANSITIONS
+   ============================================================================ */
+
+* {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-duration: var(--transition-base);
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Exclude transform and opacity from global transition */
+* {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+}
+

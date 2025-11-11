@@ -1,0 +1,48 @@
+# .gitignore additions for Firebase
+
+# Environment variables
+.env
+.env.local
+.env.production
+.env.development
+
+# Firebase cache
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+
+# Service account keys (NEVER commit these!)
+serviceAccountKey.json
+*-service-account.json
+
+# Functions node_modules is already ignored, but be explicit
+functions/node_modules/
+functions/.eslintrc.js.bak
+functions/lib/
+
+# Emulator data
+*-debug.log
+ui-debug.log
+firestore-debug.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Backup/temp files
+*.bak
+*.tmp
+*~
+
+# Migration data
+scripts/serviceAccountKey.json
+data/*.json
+data/*.ndjson
+data/export/
+
