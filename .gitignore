@@ -1,45 +1,5 @@
-# Dependencies
 node_modules/
-package-lock.json
-yarn.lock
-
-# Environment variables
+dist/
 .env
-.env.local
-.env.*.local
-
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-
-# OS
-.DS_Store
-Thumbs.db
-desktop.ini
-
-# Logs
-logs/
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# Temporary files
-tmp/
-temp/
-*.tmp
-
-# Firebase Service Account Keys (SECURITY - Never commit!)
-**/serviceAccountKey.json
-scripts/serviceAccountKey.json
-*.json
-!package.json
-!package-lock.json
-!tsconfig.json
-!firebase.json
-!.firebaserc
-!firestore.indexes.json
-
+server/data/
+server/kb/.embeddings.json

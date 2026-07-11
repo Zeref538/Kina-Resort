@@ -1,31 +1,16 @@
 {
-  "name": "kina-resort-clean",
+  "name": "lunara-resort",
+  "private": true,
   "version": "1.0.0",
-  "description": "Clean, well-organized Kina Resort web application",
-  "main": "index.html",
+  "description": "Lunara Resort & Villas — modern luxury resort site with AI concierge (RAG)",
   "scripts": {
-    "dev": "vite",
-    "start": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "serve": "npx http-server . -p 8000 -c-1",
-    "seed": "node scripts/seed-firestore.js",
-    "generate-bookings": "node scripts/generate-test-bookings.js",
-    "generate-bookings:clear": "node scripts/generate-test-bookings.js --clear"
+    "install:all": "npm --prefix client install && npm --prefix server install",
+    "dev:client": "npm --prefix client run dev",
+    "dev:server": "npm --prefix server run dev",
+    "dev": "concurrently -n web,api -c cyan,magenta \"npm --prefix client run dev\" \"npm --prefix server run dev\"",
+    "build": "npm --prefix client run build"
   },
-  "keywords": [
-    "resort",
-    "booking",
-    "tourism"
-  ],
-  "author": "Kina Resort",
-  "license": "UNLICENSED",
   "devDependencies": {
-    "http-server": "^14.1.1",
-    "vite": "^7.2.2"
-  },
-  "dependencies": {
-    "firebase": "^12.5.0",
-    "firebase-admin": "^13.6.0"
+    "concurrently": "^9.1.0"
   }
 }
