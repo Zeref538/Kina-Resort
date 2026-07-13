@@ -38,12 +38,12 @@ export default function Home() {
       <ScrollVelocity
         texts={[
           <>
-            <em>Villas</em> · Infinity pool &amp; slide · <em>Selene dining</em> · Tropical gardens · <em>Grand Lunara Hall</em> · Water sports · <em>Day passes</em> ·{' '}
+            <em>Villas</em> · Infinity pool &amp; slide · <em>Selene dining</em> · Tropical gardens · <em>Grand Solmara Hall</em> · Water sports · <em>Day passes</em> ·{' '}
           </>
         ]}
         velocity={40}
         numCopies={8}
-        parallaxClassName="parallax lunara-marquee"
+        parallaxClassName="parallax solmara-marquee"
       />
 
       <section className="section">
@@ -90,24 +90,24 @@ export default function Home() {
           </Reveal>
           <div style={{ height: 60 }} />
           <div className="feature-row">
-            <Reveal className="feature-media"><img src="/images/web/pool-deck.jpg" alt="The Lunara pool and slide" loading="lazy" /></Reveal>
+            <Reveal className="feature-media"><img src="/images/web/pool-deck.jpg" alt="The Solmara pool and slide" loading="lazy" /></Reveal>
             <Reveal className="feature-copy">
               <h3>The pool that keeps the afternoon</h3>
-              <p>A spacious pool with a long slide, shallows for the little ones, and loungers that follow the shade. Pool access is included with every stay — day visitors are welcome with the {format(1200)} Lunara Day Pass.</p>
+              <p>A spacious pool with a long slide, shallows for the little ones, and loungers that follow the shade. Pool access is included with every stay — day visitors are welcome with the {format(1200)} Solmara Day Pass.</p>
             </Reveal>
           </div>
           <div className="feature-row flip">
             <Reveal className="feature-media"><img src="/images/web/pool-aerial.jpg" alt="Tropical gardens" loading="lazy" /></Reveal>
             <Reveal className="feature-copy">
               <h3>Gardens grown, not landscaped</h3>
-              <p>Native palms and tropical greens thread through every path at Lunara. We keep them thriving with eco-friendly practices and hands from the local community.</p>
+              <p>Native palms and tropical greens thread through every path at Solmara. We keep them thriving with eco-friendly practices and hands from the local community.</p>
             </Reveal>
           </div>
           <div className="feature-row">
-            <Reveal className="feature-media"><img src="/images/web/hall-wedding.jpg" alt="Grand Lunara Hall" loading="lazy" /></Reveal>
+            <Reveal className="feature-media"><img src="/images/web/hall-wedding.jpg" alt="Grand Solmara Hall" loading="lazy" /></Reveal>
             <Reveal className="feature-copy">
               <h3>Celebrations up to a hundred</h3>
-              <p>The Grand Lunara Hall hosts weddings, corporate retreats, and reunions for up to 100 guests, with the Garden Hall for more intimate gatherings.</p>
+              <p>The Grand Solmara Hall hosts weddings, corporate retreats, and reunions for up to 100 guests, with the Garden Hall for more intimate gatherings.</p>
               <div style={{ marginTop: 24 }}><Link className="btn ghost" to="/events">Events &amp; packages</Link></div>
             </Reveal>
           </div>

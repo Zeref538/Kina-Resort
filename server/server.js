@@ -125,7 +125,7 @@ app.get('/api/weather', (_req, res) => {
   const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   const today = new Date();
   res.json({
-    location: 'Isla Lunara, Island Province, Philippines',
+    location: 'Isla Solmara, Island Province, Philippines',
     current: { tempC: 28 + (seed % 4), condition: now.c, icon: now.icon },
     suggestion: now.s,
     nextDays: [1, 2, 3, 4].map(i => {
@@ -146,8 +146,8 @@ const PRICES = {
   'veranda-villa':   { name: 'Villa Céleste',         price: 7500,  unit: 'night' },
   'family-pavilion': { name: 'The Grand Family Pavilion', price: 9500, unit: 'day' },
   'cove-cottage':    { name: 'The Cove Cabana',     price: 7500,  unit: 'day' },
-  'day-pass':        { name: 'Lunara Day Pass',       price: 1200,  unit: 'person' },
-  'grand-hall':      { name: 'The Grand Lunara Hall', price: 15000, unit: 'day' },
+  'day-pass':        { name: 'Solmara Day Pass',       price: 1200,  unit: 'person' },
+  'grand-hall':      { name: 'The Grand Solmara Hall', price: 15000, unit: 'day' },
   'garden-hall':     { name: 'Garden Function Hall',  price: 10000, unit: 'day' }
 };
 
@@ -259,7 +259,7 @@ app.post('/api/checkout', async (req, res) => {
           unit_amount: booking.total * 100, // centavos
           product_data: {
             name: `${booking.roomName} — ${booking.checkIn} to ${booking.checkOut}`,
-            description: `Lunara Resort & Villas · ${booking.guests} guest(s) · Ref ${booking.code}`
+            description: `Solmara Resort & Villas · ${booking.guests} guest(s) · Ref ${booking.code}`
           }
         }
       }],
@@ -332,5 +332,5 @@ app.get('/api/booking/:code', (req, res) => {
 
 const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {
-  console.log(`Lunara API on http://localhost:${PORT} — AI engine: ${hasAzure() ? 'Azure OpenAI' : 'offline demo mode'}`);
+  console.log(`Solmara API on http://localhost:${PORT} — AI engine: ${hasAzure() ? 'Azure OpenAI' : 'offline demo mode'}`);
 });

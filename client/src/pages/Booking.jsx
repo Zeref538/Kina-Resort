@@ -6,8 +6,8 @@ import { useCurrency } from '../context/Currency.jsx';
 
 const BOOKABLE = [
   ...ROOMS.map(r => ({ id: r.id, name: r.name, price: r.price, unit: r.unit })),
-  { id: 'day-pass', name: 'Lunara Day Pass', price: 1200, unit: 'person' },
-  { id: 'grand-hall', name: 'The Grand Lunara Hall', price: 15000, unit: 'day' },
+  { id: 'day-pass', name: 'Solmara Day Pass', price: 1200, unit: 'person' },
+  { id: 'grand-hall', name: 'The Grand Solmara Hall', price: 15000, unit: 'day' },
   { id: 'garden-hall', name: 'Garden Function Hall', price: 10000, unit: 'day' }
 ];
 
@@ -263,9 +263,9 @@ export default function Booking() {
               </div>
               <div className="email-preview">
                 <div className="email-head">
-                  <span>From: Lunara Resort &amp; Villas &lt;reservations@lunararesort.ph&gt;</span>
+                  <span>From: Solmara Resort &amp; Villas &lt;reservations@solmararesort.ph&gt;</span>
                   <span>To: {form.email || 'you'}</span>
-                  <span>Subject: Your Lunara reservation {booking.code} is confirmed 🌙</span>
+                  <span>Subject: Your Solmara reservation {booking.code} is confirmed 🌙</span>
                 </div>
                 <div className="email-body">
                   <p>Magandang araw{form.name ? `, ${form.name.split(' ')[0]}` : ''}!</p>
@@ -277,7 +277,7 @@ export default function Booking() {
                     {booking.total ? <><br />Paid: {format(booking.total)}</> : null}
                   </p>
                   <p>Need anything before you arrive? Reply to this email or ask Selene, our AI concierge, on the website.</p>
-                  <p>— The Lunara team</p>
+                  <p>— The Solmara team</p>
                 </div>
               </div>
               <p style={{ color: 'var(--ink-dim)', fontSize: 12, textAlign: 'center', marginTop: 14 }}>

@@ -8,7 +8,7 @@ export default function NotFound() {
         <h1 className="section-title">This path leads off the island</h1>
         <p className="section-sub" style={{ margin: '0 auto' }}>The page you're after doesn't exist — but the cove does.</p>
         <div style={{ marginTop: 36 }}>
-          <Link to="/" className="btn gold">Back to Lunara</Link>
+          <Link to="/" className="btn gold">Back to Solmara</Link>
         </div>
       </div>
     </main>

@@ -1,4 +1,4 @@
-# Lunara Resort & Villas 🌙
+# Solmara Resort & Villas 🌙
 
 A modern-luxury rebrand of the Kina-Resort project — rebuilt from scratch with a new stack, new identity, and an AI concierge.
 

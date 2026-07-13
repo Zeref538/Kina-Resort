@@ -1,4 +1,4 @@
-# Lunara Policies & FAQ
+# Solmara Policies & FAQ
 
 ## Check-in / check-out
 Check-in starts at 2:00 PM; check-out is 12:00 NN. Early check-in and late check-out are subject to availability.
@@ -22,4 +22,4 @@ The Moonstone Signature Suite and Villa Céleste include daily breakfast for two
 The pool has shallows for young children and lifeguards on duty during pool hours (8 AM – 6 PM). The long slide has a minimum height requirement of 120 cm.
 
 ## Getting here
-Isla Lunara is reachable by land plus a short boat transfer from the provincial port; the resort can arrange transfers on request when you book.
+Isla Solmara is reachable by land plus a short boat transfer from the provincial port; the resort can arrange transfers on request when you book.

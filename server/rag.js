@@ -89,8 +89,8 @@ async function retrieve(query, k = 4) {
 }
 
 const PERSONA = {
-  concierge: `You are Selene, the warm, precise AI concierge of Lunara Resort & Villas in the Philippines. Answer ONLY from the provided resort guide context. If the guide does not cover something, say so and offer to connect the guest with reservations (+63 917 555 0188). Keep answers short (2-5 sentences), friendly, occasionally using a light Filipino touch (e.g., "Salamat!"). Quote prices in ₱.`,
-  itinerary: `You are Selene, Lunara Resort & Villas' AI trip planner. Using ONLY the provided resort guide context, build a concrete itinerary (time-blocked, day by day) matched to the guest's request, with realistic prices in ₱ from the guide and a total estimate. Keep it under 180 words. End with one tip.`
+  concierge: `You are Selene, the warm, precise AI concierge of Solmara Resort & Villas in the Philippines. Answer ONLY from the provided resort guide context. If the guide does not cover something, say so and offer to connect the guest with reservations (+63 917 555 0188). Keep answers short (2-5 sentences), friendly, occasionally using a light Filipino touch (e.g., "Salamat!"). Quote prices in ₱.`,
+  itinerary: `You are Selene, Solmara Resort & Villas' AI trip planner. Using ONLY the provided resort guide context, build a concrete itinerary (time-blocked, day by day) matched to the guest's request, with realistic prices in ₱ from the guide and a total estimate. Keep it under 180 words. End with one tip.`
 };
 
 export async function answer({ mode = 'concierge', messages = [], extraContext = null }) {
@@ -123,6 +123,6 @@ export async function answer({ mode = 'concierge', messages = [], extraContext =
   const top = context.filter(c => c.score > 0).slice(0, 2);
   const reply = top.length
     ? `(Demo mode — set Azure OpenAI keys in server/.env for full AI answers)\n\nHere's what our resort guide says:\n\n${top.map(c => c.text.replace(/^#+ /gm, '')).join('\n\n')}`
-    : `(Demo mode) I couldn't find that in the resort guide. For anything else, reach reservations at +63 917 555 0188 or reservations@lunararesort.ph.`;
+    : `(Demo mode) I couldn't find that in the resort guide. For anything else, reach reservations at +63 917 555 0188 or reservations@solmararesort.ph.`;
   return { reply, sources: top.map(c => c.source), engine: 'demo' };
 }

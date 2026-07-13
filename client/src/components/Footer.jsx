@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div>
-            <h4>Lunara Resort &amp; Villas</h4>
+            <h4>Solmara Resort &amp; Villas</h4>
             <p>{RESORT.tagline}. Villas, gardens, and a pool that holds the last light of the day.</p>
             <p>{RESORT.address}</p>
           </div>
@@ -27,7 +27,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Lunara Resort &amp; Villas. A concept rebrand — portfolio project.</span>
+          <span>© {new Date().getFullYear()} Solmara Resort &amp; Villas. A concept rebrand — portfolio project.</span>
           <span>Crafted with React, GSAP &amp; an AI concierge.</span>
         </div>
       </div>

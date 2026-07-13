@@ -25,12 +25,12 @@
   }
 }
 
-/* Lunara skin — editorial strip between hero and content */
-.lunara-marquee {
+/* Solmara skin — editorial strip between hero and content */
+.solmara-marquee {
   border-block: 1px solid var(--line);
   padding: 20px 0;
 }
-.lunara-marquee .scroller {
+.solmara-marquee .scroller {
   font-family: var(--serif);
   font-weight: 400;
   font-size: 22px;
@@ -40,12 +40,12 @@
   filter: none;
 }
 @media (min-width: 768px) {
-  .lunara-marquee .scroller {
+  .solmara-marquee .scroller {
     font-size: 26px;
     line-height: 1.5;
   }
 }
-.lunara-marquee .scroller em {
+.solmara-marquee .scroller em {
   color: var(--gold);
   font-style: normal;
 }

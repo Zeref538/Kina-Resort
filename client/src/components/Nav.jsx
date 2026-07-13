@@ -33,11 +33,11 @@ export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const { currency, toggle } = useCurrency();
-  const [theme, setTheme] = useState(() => localStorage.getItem('lunara-theme') || 'dark');
+  const [theme, setTheme] = useState(() => localStorage.getItem('solmara-theme') || 'dark');
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    localStorage.setItem('lunara-theme', theme);
+    localStorage.setItem('solmara-theme', theme);
   }, [theme]);
 
   useEffect(() => {

@@ -1,8 +1,8 @@
 {
-  "name": "lunara-resort",
+  "name": "solmara-resort",
   "private": true,
   "version": "1.0.0",
-  "description": "Lunara Resort & Villas — modern luxury resort site with AI concierge (RAG)",
+  "description": "Solmara Resort & Villas — modern luxury resort site with AI concierge (RAG)",
   "scripts": {
     "install:all": "npm --prefix client install && npm --prefix server install",
     "dev:client": "npm --prefix client run dev",

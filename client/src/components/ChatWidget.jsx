@@ -29,7 +29,7 @@ export default function ChatWidget() {
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
   const [msgs, setMsgs] = useState([
-    { role: 'assistant', content: 'Magandang araw! I\'m Selene, Lunara\'s AI concierge. Ask me about suites, rates, events, or switch to Itinerary mode and I\'ll plan your stay.' }
+    { role: 'assistant', content: 'Magandang araw! I\'m Selene, Solmara\'s AI concierge. Ask me about suites, rates, events, or switch to Itinerary mode and I\'ll plan your stay.' }
   ]);
   const bodyRef = useRef(null);
 
@@ -67,7 +67,7 @@ export default function ChatWidget() {
             <div className="chat-avatar"><SeleneIcon size={20} /></div>
             <div>
               <h4>Selene — AI Concierge</h4>
-              <p>Answers grounded in Lunara's own guide</p>
+              <p>Answers grounded in Solmara's own guide</p>
             </div>
             <span className="chat-status" title="Online">●</span>
           </div>
@@ -89,7 +89,7 @@ export default function ChatWidget() {
           <div className="chat-input">
             <input
               value={input}
-              placeholder={mode === 'concierge' ? 'Ask about Lunara…' : 'Describe your trip…'}
+              placeholder={mode === 'concierge' ? 'Ask about Solmara…' : 'Describe your trip…'}
               onChange={e => setInput(e.target.value)}
               onKeyDown={e => e.key === 'Enter' && send()}
             />

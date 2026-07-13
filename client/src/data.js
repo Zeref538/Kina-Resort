@@ -1,12 +1,12 @@
-// Lunara Resort & Villas — content rebranded from the original Kina Resort data
+// Solmara Resort & Villas — content rebranded from the original Kina Resort data
 export const RESORT = {
-  name: 'Lunara Resort & Villas',
-  short: 'Lunara',
+  name: 'Solmara Resort & Villas',
+  short: 'Solmara',
   tagline: 'A private cove of modern luxury',
-  location: 'Isla Lunara, Island Province, Philippines',
+  location: 'Isla Solmara, Island Province, Philippines',
   address: 'Barangay Coastline, Island Province, Philippines',
   phone: '+63 917 555 0188',
-  email: 'reservations@lunararesort.ph',
+  email: 'reservations@solmararesort.ph',
   checkIn: '2:00 PM',
   checkOut: '12:00 NN'
 };
@@ -57,15 +57,15 @@ export const ROOMS = [
 ];
 
 export const PACKAGES = [
-  { id: 'day-pass', name: 'Lunara Day Pass', price: 1200, unit: 'person', img: '/images/web/pool-day.jpg', desc: 'Full access to the pool, slide, gardens, and facilities from 8 AM to 6 PM.' },
+  { id: 'day-pass', name: 'Solmara Day Pass', price: 1200, unit: 'person', img: '/images/web/pool-day.jpg', desc: 'Full access to the pool, slide, gardens, and facilities from 8 AM to 6 PM.' },
   { id: 'water-sports', name: 'Water Sports', price: 800, unit: 'hour', img: '/images/web/kayak.jpg', desc: 'Kayaks, paddleboards, and snorkeling gear with a briefing from our cove crew.' },
   { id: 'dining', name: 'Gourmet Dining', price: null, unit: null, img: '/images/web/dining.jpg', desc: 'Seafood-forward menus and tropical cocktails at Selene, our garden restaurant.' },
-  { id: 'grand-hall', name: 'The Grand Lunara Hall', price: 15000, unit: 'day', img: '/images/web/hall-wedding.jpg', desc: 'Our signature function hall for weddings and celebrations of up to 100 guests.' },
+  { id: 'grand-hall', name: 'The Grand Solmara Hall', price: 15000, unit: 'day', img: '/images/web/hall-wedding.jpg', desc: 'Our signature function hall for weddings and celebrations of up to 100 guests.' },
   { id: 'garden-hall', name: 'Garden Function Hall', price: 10000, unit: 'day', img: '/images/web/corporate.jpg', desc: 'An intimate hall opening to the tropical gardens — ideal for corporate offsites and reunions.' }
 ];
 
 export const EVENTS = [
-  { id: 'weddings', name: 'Weddings at the Cove', img: '/images/web/wedding.jpg', desc: 'Ceremony in the gardens, reception in the Grand Lunara Hall. Packages from ₱120,000 for 50 guests, with coordination, styling, and menu tasting included.' },
+  { id: 'weddings', name: 'Weddings at the Cove', img: '/images/web/wedding.jpg', desc: 'Ceremony in the gardens, reception in the Grand Solmara Hall. Packages from ₱120,000 for 50 guests, with coordination, styling, and menu tasting included.' },
   { id: 'corporate', name: 'Corporate Retreats', img: '/images/web/corporate.jpg', desc: 'Full-day hall rental, team-building by the pool, and set lunch menus. From ₱2,500 per head, minimum 20 pax.' },
   { id: 'celebrations', name: 'Birthdays & Reunions', img: '/images/web/party.jpg', desc: 'Pavilion or hall setups with lechon carving station, sound system, and dedicated staff. From ₱35,000.' }
 ];
@@ -80,9 +80,9 @@ export const GALLERY = [
   { src: '/images/web/cottage.jpg', label: 'The Cove Cabana' },
   { src: '/images/web/kayak.jpg', label: 'Snorkeling the house reef' },
   { src: '/images/web/pool-day.jpg', label: 'Loungers at noon' },
-  { src: '/images/web/hall-wedding.jpg', label: 'Grand Lunara Hall' },
+  { src: '/images/web/hall-wedding.jpg', label: 'Grand Solmara Hall' },
   { src: '/images/web/beach.jpg', label: 'The cove from above' },
-  { src: '/images/web/garden.jpg', label: 'Arriving at Isla Lunara' }
+  { src: '/images/web/garden.jpg', label: 'Arriving at Isla Solmara' }
 ];
 
 export const REVIEWS = [
@@ -95,9 +95,9 @@ export const REVIEWS = [
 export const FAQ = [
   { q: 'What time is check-in and check-out?', a: 'Check-in starts at 2:00 PM and check-out is at 12:00 NN. Early check-in and late check-out are subject to availability — message the concierge to request.' },
   { q: 'Do room rates include breakfast?', a: 'Yes — The Moonstone Signature Suite and Villa Céleste both include daily breakfast for two at Selene.' },
-  { q: 'How much is the day pass?', a: 'The Lunara Day Pass is ₱1,200 per person and covers pool, slide, gardens, and facilities from 8 AM to 6 PM.' },
+  { q: 'How much is the day pass?', a: 'The Solmara Day Pass is ₱1,200 per person and covers pool, slide, gardens, and facilities from 8 AM to 6 PM.' },
   { q: 'Can we bring our own food?', a: 'Outside food is allowed in open cottages and pavilions for a corkage-free picnic setup, except for events in the function halls where catering is arranged with us.' },
   { q: 'Is the resort pet-friendly?', a: 'Small pets on a leash are welcome in garden areas and open cottages. Pets are not allowed in the pool or suites.' },
   { q: 'How do I pay and what is the cancellation policy?', a: 'We take GCash, bank transfer, and major cards. A 50% deposit confirms the booking; free cancellation up to 7 days before arrival, 50% refund up to 48 hours before.' },
-  { q: 'Do you host weddings and corporate events?', a: 'Yes — the Grand Lunara Hall seats up to 100 guests (₱15,000/day) and the Garden Hall suits smaller functions (₱10,000/day). Wedding packages start at ₱120,000.' }
+  { q: 'Do you host weddings and corporate events?', a: 'Yes — the Grand Solmara Hall seats up to 100 guests (₱15,000/day) and the Garden Hall suits smaller functions (₱10,000/day). Wedding packages start at ₱120,000.' }
 ];
