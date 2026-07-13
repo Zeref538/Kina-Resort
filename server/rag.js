@@ -10,7 +10,7 @@ const cfg = () => ({
   key: process.env.AZURE_OPENAI_KEY,
   chat: process.env.AZURE_OPENAI_CHAT_DEPLOYMENT || 'gpt-4o-mini',
   embed: process.env.AZURE_OPENAI_EMBED_DEPLOYMENT || 'text-embedding-3-small',
-  apiVersion: process.env.AZURE_OPENAI_API_VERSION || '2024-06-01'
+  apiVersion: process.env.AZURE_OPENAI_API_VERSION || '2025-01-01-preview'
 });
 
 export const hasAzure = () => Boolean(cfg().endpoint && cfg().key);
@@ -106,8 +106,7 @@ export async function answer({ mode = 'concierge', messages = [], extraContext =
         { role: 'system', content: `${PERSONA[mode] ?? PERSONA.concierge}\n\nRESORT GUIDE CONTEXT:\n${contextText}` },
         ...messages.map(m => ({ role: m.role, content: m.content }))
       ],
-      temperature: 0.6,
-      max_tokens: 500
+      max_completion_tokens: 800
     });
     return { reply: data.choices[0].message.content, sources: context.map(c => c.source), engine: 'azure' };
   }
