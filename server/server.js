@@ -219,7 +219,7 @@ app.post('/api/booking', (req, res) => {
 
   const nights = Math.round((new Date(checkOut) - new Date(checkIn)) / 86400000);
   const total = item.unit === 'person' ? item.price * pax : item.price * nights;
-  const code = 'LUN-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+  const code = 'SOL-' + Math.random().toString(36).slice(2, 7).toUpperCase();
   all.push({
     code, room, roomName: item.name, checkIn, checkOut, guests: pax,
     name, email, phone, requests, total,

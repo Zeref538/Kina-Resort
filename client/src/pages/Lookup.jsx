@@ -41,14 +41,14 @@ export default function Lookup() {
         <Reveal>
           <p className="eyebrow">My booking</p>
           <h1 className="section-title">Find your reservation</h1>
-          <p className="section-sub">Enter the reference code from your confirmation (e.g. LUN-3F8QK).</p>
+          <p className="section-sub">Enter the reference code from your confirmation (e.g. SOL-3F8QK).</p>
         </Reveal>
         <div style={{ height: 44 }} />
         <div className="booking-panel">
           <form onSubmit={find} style={{ display: 'flex', gap: 12 }}>
             <input
               style={{ flex: 1, background: 'var(--bg)', border: '1px solid var(--line)', borderRadius: 12, padding: '14px 16px', color: 'var(--ink)', fontSize: 15, letterSpacing: '0.08em' }}
-              value={code} onChange={e => setCode(e.target.value)} placeholder="LUN-XXXXX"
+              value={code} onChange={e => setCode(e.target.value)} placeholder="SOL-XXXXX"
             />
             <button className="btn gold" disabled={busy || !code.trim()}>{busy ? 'Searching…' : 'Find'}</button>
           </form>

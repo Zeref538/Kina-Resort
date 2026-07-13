@@ -31,7 +31,7 @@ export default function Booking() {
     name: '', email: '', phone: '', requests: ''
   });
 
-  // Returning from Stripe: ?code=LUN-XXXXX&session_id=... (or &cancelled=1)
+  // Returning from Stripe: ?code=SOL-XXXXX&session_id=... (or &cancelled=1)
   useEffect(() => {
     const code = params.get('code');
     const sessionId = params.get('session_id');
