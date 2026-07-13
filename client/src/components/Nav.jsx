@@ -49,7 +49,7 @@ export default function Nav() {
   return (
     <header className={`nav ${scrolled ? 'scrolled' : ''}`}>
       <div className="container nav-inner">
-        <Link to="/" className="nav-logo">LUNA<span>RA</span></Link>
+        <Link to="/" className="nav-logo">SOL<span>MARA</span></Link>
         <nav className={`nav-links ${open ? 'open' : ''}`} onClick={() => setOpen(false)}>
           {LINKS.map(([to, label]) => (
             <NavLink key={to} to={to} end={to === '/'}>{label}</NavLink>
