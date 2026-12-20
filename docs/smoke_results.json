@@ -1,0 +1,223 @@
+{
+  "generated": "2026-12-20",
+  "base": "local server, demo mode",
+  "results": [
+    {
+      "group": "setup",
+      "name": "server runs without AI keys (demo engine)",
+      "expected": "demo",
+      "got": "demo",
+      "pass": true
+    },
+    {
+      "group": "availability",
+      "name": "empty calendar reports the villa as free",
+      "expected": "true",
+      "got": "true",
+      "pass": true
+    },
+    {
+      "group": "booking",
+      "name": "valid booking is accepted",
+      "expected": "200",
+      "got": "200",
+      "pass": true
+    },
+    {
+      "group": "booking",
+      "name": "confirmation code starts with SOL-",
+      "expected": "true",
+      "got": "true",
+      "pass": true
+    },
+    {
+      "group": "booking",
+      "name": "3 nights of the villa total 22500 (7500 x 3), priced by the server (a client total of 1 is ignored)",
+      "expected": "22500",
+      "got": "22500",
+      "pass": true
+    },
+    {
+      "group": "conflicts",
+      "name": "exact same dates are refused",
+      "expected": "409",
+      "got": "409",
+      "pass": true
+    },
+    {
+      "group": "conflicts",
+      "name": "partial overlap (last night) is refused",
+      "expected": "409",
+      "got": "409",
+      "pass": true
+    },
+    {
+      "group": "conflicts",
+      "name": "partial overlap (first night) is refused",
+      "expected": "409",
+      "got": "409",
+      "pass": true
+    },
+    {
+      "group": "conflicts",
+      "name": "check-in on the previous guest's check-out day is allowed",
+      "expected": "200",
+      "got": "200",
+      "pass": true
+    },
+    {
+      "group": "conflicts",
+      "name": "a different room on the same dates is allowed",
+      "expected": "200",
+      "got": "200",
+      "pass": true
+    },
+    {
+      "group": "conflicts",
+      "name": "day passes have no unit limit (second one on the same day is allowed)",
+      "expected": "200",
+      "got": "200",
+      "pass": true
+    },
+    {
+      "group": "validation",
+      "name": "check-in in the past is refused",
+      "expected": "400",
+      "got": "400",
+      "pass": true
+    },
+    {
+      "group": "validation",
+      "name": "check-out not after check-in is refused",
+      "expected": "400",
+      "got": "400",
+      "pass": true
+    },
+    {
+      "group": "validation",
+      "name": "invalid email is refused",
+      "expected": "400",
+      "got": "400",
+      "pass": true
+    },
+    {
+      "group": "validation",
+      "name": "unknown room is refused",
+      "expected": "400",
+      "got": "400",
+      "pass": true
+    },
+    {
+      "group": "payment",
+      "name": "demo checkout confirms a pending booking",
+      "expected": "confirmed",
+      "got": "confirmed",
+      "pass": true
+    },
+    {
+      "group": "payment",
+      "name": "checkout for an unknown code returns 404",
+      "expected": "404",
+      "got": "404",
+      "pass": true
+    },
+    {
+      "group": "lookup",
+      "name": "lookup by code returns the booking status",
+      "expected": "confirmed",
+      "got": "confirmed",
+      "pass": true
+    },
+    {
+      "group": "lookup",
+      "name": "lookup hides guest name, email, phone and requests",
+      "expected": "0",
+      "got": "0",
+      "pass": true
+    },
+    {
+      "group": "lookup",
+      "name": "unknown code returns 404",
+      "expected": "404",
+      "got": "404",
+      "pass": true
+    },
+    {
+      "group": "concierge",
+      "name": "booked dates: answer says NOT available (read from the booking system)",
+      "expected": "true",
+      "got": "true",
+      "pass": true
+    },
+    {
+      "group": "concierge",
+      "name": "booked dates: source is the booking system",
+      "expected": "booking-system",
+      "got": "booking-system",
+      "pass": true
+    },
+    {
+      "group": "concierge",
+      "name": "free dates: answer says IS available with a price estimate",
+      "expected": "true",
+      "got": "true",
+      "pass": true
+    },
+    {
+      "group": "concierge",
+      "name": "a rates question retrieves the rates chunk",
+      "expected": "true",
+      "got": "true",
+      "pass": true
+    },
+    {
+      "group": "concierge",
+      "name": "the reply contains the 1,200 day pass price",
+      "expected": "true",
+      "got": "true",
+      "pass": true
+    },
+    {
+      "group": "concierge",
+      "name": "an uncovered question says it is not in the guide",
+      "expected": "true",
+      "got": "true",
+      "pass": true
+    },
+    {
+      "group": "concierge",
+      "name": "empty message list returns 400",
+      "expected": "400",
+      "got": "400",
+      "pass": true
+    },
+    {
+      "group": "admin",
+      "name": "dates held by a pending booking are refused",
+      "expected": "409",
+      "got": "409",
+      "pass": true
+    },
+    {
+      "group": "admin",
+      "name": "after an admin cancels, the same dates can be booked again",
+      "expected": "200",
+      "got": "200",
+      "pass": true
+    },
+    {
+      "group": "holds",
+      "name": "an unpaid booking older than 15 minutes releases its dates",
+      "expected": "true",
+      "got": "true",
+      "pass": true
+    },
+    {
+      "group": "holds",
+      "name": "paying for an expired hold is refused (410)",
+      "expected": "410",
+      "got": "410",
+      "pass": true
+    }
+  ]
+}
