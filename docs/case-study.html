@@ -5,7 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Solmara: An AI Concierge That Checks the Calendar</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0c12'/%3E%3Crect width='63' height='63' x='0.5' y='0.5' rx='13.5' fill='none' stroke='%238b5cf6' stroke-opacity='0.45'/%3E%3Ctext x='30' y='45' font-family='ui-monospace, Consolas, monospace' font-size='38' font-weight='700' text-anchor='middle' fill='%23e6edf3'%3Ez%3C/text%3E%3Ccircle cx='47' cy='42' r='4.5' fill='%238b5cf6'/%3E%3C/svg%3E">
-<meta name="description" content="Case study: a resort booking platform whose AI concierge answers from the resort's own guide and checks the real booking calendar before it replies. 31 API checks, all offline, all passing.">
+<meta name="description" content="Case study: a resort booking platform whose AI concierge checks the real booking calendar before it replies. 31 API checks, all offline, all passing.">
+<link rel="canonical" href="https://zeref538.github.io/Solmara-Resort/case-study.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://zeref538.github.io/Solmara-Resort/case-study.html">
+<meta property="og:title" content="Solmara: An AI Concierge That Checks the Calendar">
+<meta property="og:description" content="Case study: a resort booking platform whose AI concierge checks the real booking calendar before it replies. 31 API checks, all offline, all passing.">
+<meta property="og:image" content="https://zeref538.github.io/Solmara-Resort/img/app-home.jpg">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Solmara Resort home page">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Solmara: An AI Concierge That Checks the Calendar","description":"Case study: a resort booking platform whose AI concierge checks the real booking calendar before it replies. 31 API checks, all offline, all passing.","url":"https://zeref538.github.io/Solmara-Resort/case-study.html","image":"https://zeref538.github.io/Solmara-Resort/img/app-home.jpg","inLanguage":"en","author":{"@type":"Person","name":"John Andrei Martinez","url":"https://johnandrei.vercel.app/"}}</script>
 <style>
   @font-face { font-family: "Schibsted Grotesk"; font-weight: 400; font-display: swap;
     src: url("fonts/schibsted-grotesk-latin-400-normal.woff2") format("woff2"); }
@@ -706,7 +717,7 @@
   </p>
 
   <figure class="doc-fig">
-    <a href="img/checks.png" class="fig-open"><img src="img/checks.png" alt="Table of the 31 checks, each with what was checked, the expected value, the value received and a pass mark" loading="lazy"></a>
+    <a href="img/checks.png" class="fig-open"><img src="img/checks.png" width="1682" height="1598" alt="Table of the 31 checks, each with what was checked, the expected value, the value received and a pass mark" loading="lazy"></a>
     <figcaption>Drawn from <code>docs/smoke_results.json</code> by <code>docs/make_figures.py</code>.</figcaption>
   </figure>
 
@@ -762,7 +773,7 @@
   </div>
 
   <figure class="doc-fig">
-    <a href="img/app-booking.jpg" class="fig-open"><img src="img/app-booking.jpg" alt="The Solmara booking page: seven stays and venues with prices, then date pickers" loading="lazy"></a>
+    <a href="img/app-booking.jpg" class="fig-open"><img src="img/app-booking.jpg" width="1440" height="900" alt="The Solmara booking page: seven stays and venues with prices, then date pickers" loading="lazy"></a>
     <figcaption>The booking page, run locally for this page.</figcaption>
   </figure>
 
@@ -807,7 +818,7 @@
   </div>
 
   <figure class="doc-fig">
-    <img src="img/kb.png" alt="Bar chart of knowledge-base chunks per markdown file: 29 chunks across five files" loading="lazy" style="padding:12px">
+    <img src="img/kb.png" width="1500" height="540" alt="Bar chart of knowledge-base chunks per markdown file: 29 chunks across five files" loading="lazy" style="padding:12px">
     <figcaption>Counted from <code>server/kb/*.md</code> with the same split the server uses.</figcaption>
   </figure>
     </div>
@@ -845,7 +856,7 @@
   </div>
 
   <figure class="doc-fig" style="max-width:420px">
-    <img src="img/app-chat.png" alt="Selene's chat panel: asked about dates already booked, she answers that the Villa Celeste is not available and says when it is booked" loading="lazy" style="padding:12px">
+    <img src="img/app-chat.png" width="400" height="580" alt="Selene's chat panel: asked about dates already booked, she answers that the Villa Celeste is not available and says when it is booked" loading="lazy" style="padding:12px">
     <figcaption>Asked about two nights inside an existing booking. Offline mode, run locally.</figcaption>
   </figure>
 
@@ -884,7 +895,7 @@
   </ul>
 
   <figure class="doc-fig">
-    <img src="img/prices.png" alt="Bar chart of the seven bookable items and their prices in pesos" loading="lazy" style="padding:12px">
+    <img src="img/prices.png" width="1500" height="630" alt="Bar chart of the seven bookable items and their prices in pesos" loading="lazy" style="padding:12px">
     <figcaption>Read from the <code>PRICES</code> table in <code>server/server.js</code>.</figcaption>
   </figure>
 
